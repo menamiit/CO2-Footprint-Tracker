@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Trophy, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from '../services/api';
 
 // --- NEW: Leaderboard Page ---
 function LeaderboardPage() {
@@ -15,12 +16,16 @@ function LeaderboardPage() {
         const getLeaderboard = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/leaderboard', {
+                const res = await fetch(`${API_BASE_URL}/leaderboard`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
                 });
 
+                if (res.status === 401 || res.status === 403) {
+                    logout();
+                    return;
+                }
                 if (!res.ok) {
                     throw new Error('Network response was not ok');
                 }
@@ -31,15 +36,12 @@ function LeaderboardPage() {
             } catch (err) {
                 console.error("Failed to fetch leaderboard:", err);
                 setError("Could not load the leaderboard. Please try again later.");
-                if (error.response && error.response.status === 401) {
-                    logout();
-                }
             } finally {
                 setLoading(false);
             }
         };
         getLeaderboard();
-    }, []);
+    }, [logout]);
 
     return (
         <div className="bg-gray-600 min-h-screen font-sans p-4 sm:p-6 lg:p-8">

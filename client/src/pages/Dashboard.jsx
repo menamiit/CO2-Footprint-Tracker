@@ -3,6 +3,7 @@ import { Leaf, Car, Bus, Plane, Bolt, Beef, Lightbulb, BarChartHorizontal } from
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import API_BASE_URL from '../services/api';
 
 const months = [
   "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"
@@ -142,7 +143,7 @@ const Dashboard = () => {
 
     const fetchActivities = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/activity/${selectedMonth}`, {
+        const res = await axios.get(`${API_BASE_URL}/activity/${selectedMonth}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -168,7 +169,7 @@ const Dashboard = () => {
     const fetchHistory = async () => {
       try {
         // Use axios for consistency and error handling
-        const res = await axios.get('http://localhost:5000/api/activity/history', {
+        const res = await axios.get(`${API_BASE_URL}/activity/history`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setHistory(Array.isArray(res.data) ? res.data : []);
@@ -185,7 +186,7 @@ const Dashboard = () => {
     if (!token) return;
 
     const debounceSave = setTimeout(() => {
-      axios.post('http://localhost:5000/api/activity', {
+      axios.post(`${API_BASE_URL}/activity`, {
         month: selectedMonth,
         activities,
         totalFootprint
@@ -204,7 +205,7 @@ const Dashboard = () => {
 
     const debounceSaveAndFetch = setTimeout(async () => {
       try {
-        await axios.post('http://localhost:5000/api/activity', {
+        await axios.post(`${API_BASE_URL}/activity`, {
           month: selectedMonth,
           activities,
           totalFootprint
@@ -213,7 +214,7 @@ const Dashboard = () => {
         });
 
         // THEN fetch updated history
-        const res = await axios.get('http://localhost:5000/api/activity/history', {
+        const res = await axios.get(`${API_BASE_URL}/activity/history`, {
           headers: { Authorization: `Bearer ${token}` }
         });
 

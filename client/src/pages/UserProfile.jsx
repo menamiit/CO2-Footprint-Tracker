@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from '../services/api';
 
 const User = ({ className }) => (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -25,25 +26,26 @@ function ProfilePage() {
         const getUser = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/user', {
+                const res = await fetch(`${API_BASE_URL}/user`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
                 });
 
+                if (res.status === 401 || res.status === 403) {
+                    logout();
+                    return;
+                }
                 if (!res.ok) throw new Error("Network response was not ok");
                 const data = await res.json();
                 setUser(data);
             } catch (err) {
                 console.error("Failed to fetch Profile:", err);
                 setError("Could not load the User Profile. Please try again later.");
-                if (error.response && error.response.status === 401) {
-                    logout();
-                }
             }
         }
         getUser();
-    }, []);
+    }, [logout]);
 
     const getFootprintLevel = (footprint) => {
         if (footprint < 50) return { level: "Very Low", color: "text-green-500", bgColor: "bg-green-100" };

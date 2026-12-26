@@ -33,6 +33,16 @@ Hey there! 👋 This app is ready to help you understand and reduce your carbon 
 - 🍃 MongoDB (Mongoose)
 
 ---
+
+<h3>Deployment configuration</h3>
+
+- Set `VITE_API_URL` in Vercel to the backend URL ending in `/api` (for example, `https://<render-service>.onrender.com/api`).
+- Set `MONGO_URL` and `JWT_SECRET` in the Render service environment. Keep these server-side; do not use `VITE_` prefixes for secrets.
+- Set `CLIENT_ORIGINS` in Render to the allowed frontend origin or comma-separated origins. Local development defaults to `http://localhost:5173`.
+- Configure the frontend from `client/` with build command `npm run build` and output directory `dist`. Configure the backend from `server/` with start command `npm start`.
+
+---
+
 <h3>📸 Screenshots & Demo</h3>
 
 Here’s a sneak peek into the application.

@@ -1,8 +1,8 @@
 import axios from 'axios';
-import { data } from 'react-router-dom';
+import API_BASE_URL from './api';
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api/auth"
+  baseURL: `${API_BASE_URL}/auth`
 })
 
 export const registerUser = (data)=> API.post('/register', data);
